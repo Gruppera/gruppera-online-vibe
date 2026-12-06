@@ -21,8 +21,12 @@ jobs:
     outputs:
       image_tag: ${{ steps.meta.outputs.image_tag }}
     steps:
+      # The deploy key may bypass the main ruleset, so the dependency
+      # commit at the end can be pushed straight to main.
       - name: Check Out Repository
         uses: actions/checkout@v4
+        with:
+          ssh-key: ${{ secrets.DEPLOY_KEY }}
 
       - name: Set Up Node
         uses: actions/setup-node@v4
